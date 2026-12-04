@@ -226,19 +226,8 @@ bool goNewPositionTick() {
   int before[FLIPPER_AMOUNT];
   for (int i = 0; i < FLIPPER_AMOUNT; i++) {
     if (flippersWithState[i].flipAmount) {
-      // int orginalError = digitalRead(flippersWithState[i].flipper.homeOrError);
       before[i] = digitalRead(flippersWithState[i].flipper.homeOrError);
       singleFlip(i);
-      // if (orginalError ==
-      //     digitalRead(flippersWithState[i].flipper.homeOrError)) {
-// flippersWithState[i].flipAmount--;
-// flippersWithState[i].flapPosition =
-//     mod(flippersWithState[i].flapPosition + 1, 60);
-      // }
-      // else {
-      //   flippersWithState[i].flipState =
-      //     flippersWithState[i].flipState == HIGH ? LOW : HIGH;
-      // }
     } else {
       noFlips--;
     }

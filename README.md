@@ -127,7 +127,7 @@ Clone this repository on a server of your choice (RPi, AWS, locally), install th
 
 - Version [v1.0.0](https://github.com/SahibManjal/SplitFlap/releases/tag/v1.0.0) or commit hash [c2916b6](https://github.com/SahibManjal/SplitFlap/tree/c2916b6ef02799e14cf0fc13f984a5d2cce181c2) for no server (ESP32 only, no backend/Pi required)
 - Version [v2.0.0](https://github.com/SahibManjal/SplitFlap/releases/tag/v2.0.0) or commit hash [27cfdfe](https://github.com/SahibManjal/SplitFlap/tree/27cfdfebd703f3c32a10f1f3d5a01552336cee30) for server with only timetable scrapping
-- Version [v2.1.0](https://github.com/SahibManjal/SplitFlap/releases/tag/v1.0.0) or commit hash [c2916b6](https://github.com/SahibManjal/SplitFlap/tree/c2916b6ef02799e14cf0fc13f984a5d2cce181c2) for upgraded hardware
+- Version [v2.1.0](https://github.com/SahibManjal/SplitFlap/releases/tag/v2.1.0) or commit hash [c2916b6](https://github.com/SahibManjal/SplitFlap/tree/f5881db654d988eea8eb1f7647c5d0afed3a1431) for upgraded hardware
 
 ## Roadmap
 
