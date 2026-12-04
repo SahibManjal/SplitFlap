@@ -101,7 +101,7 @@ void setup() {
   for (int i = 0; i < FLIPPER_AMOUNT; i++) {
     pinMode(flippers[i].in1, OUTPUT);
     pinMode(flippers[i].in2, OUTPUT);
-    pinMode(flippers[i].home, INPUT);
+    pinMode(flippers[i].homeOrError, INPUT);
 
     flippersWithState[i].flipper = flippers[i];
   }
@@ -223,20 +223,41 @@ void loop() {
 bool goNewPositionTick() {
   // Moves all Flipers towards the New Position
   int noFlips = FLIPPER_AMOUNT;
+  int before[FLIPPER_AMOUNT];
   for (int i = 0; i < FLIPPER_AMOUNT; i++) {
     if (flippersWithState[i].flipAmount) {
-      int orginalError = digitalRead(flippersWithState[i].flipper.home);
+      // int orginalError = digitalRead(flippersWithState[i].flipper.homeOrError);
+      before[i] = digitalRead(flippersWithState[i].flipper.homeOrError);
       singleFlip(i);
-      if (orginalError == digitalRead(flippersWithState[i].flipper.home)) {
-        flippersWithState[i].flipAmount--;
-        flippersWithState[i].flapPosition =
-            mod(flippersWithState[i].flapPosition + 1, 60);
-      }
+      // if (orginalError ==
+      //     digitalRead(flippersWithState[i].flipper.homeOrError)) {
+// flippersWithState[i].flipAmount--;
+// flippersWithState[i].flapPosition =
+//     mod(flippersWithState[i].flapPosition + 1, 60);
+      // }
+      // else {
+      //   flippersWithState[i].flipState =
+      //     flippersWithState[i].flipState == HIGH ? LOW : HIGH;
+      // }
     } else {
       noFlips--;
     }
   }
   disableAllFlippers();
+
+  for (int i = 0; i < FLIPPER_AMOUNT; i++) {
+    if (flippersWithState[i].flipAmount) { 
+      if (digitalRead(flippersWithState[i].flipper.homeOrError) != before[i]) {
+        flippersWithState[i].flipAmount--;
+        flippersWithState[i].flapPosition =
+            mod(flippersWithState[i].flapPosition + 1, 60);
+      } else {
+        // keep original state so the retry uses the same polarity
+        flippersWithState[i].flipState =
+            flippersWithState[i].flipState == HIGH ? LOW : HIGH;
+      }
+    }
+  }
   return noFlips;
 }
 
@@ -244,7 +265,7 @@ bool goHomeTick() {
   // Moves all Flipers towards the Home Position
   int allHome = 0;
   for (int i = 0; i < FLIPPER_AMOUNT; i++) {
-    if (digitalRead(flippersWithState[i].flipper.home)) {
+    if (digitalRead(flippersWithState[i].flipper.homeOrError)) {
       singleFlip(i);
     } else {
       allHome++;

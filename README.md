@@ -25,14 +25,17 @@ While other attempts have been able to manipulate split-flap displays to your ne
 2. ESP32 microcontroller
 3. Destination and stop pattern split-flap displays
 3. Circuitry connecting the ESP32 to the split-flap displays
+4. A server of your choice, such as a Raspberry Pi
 
 ### ESP32 Configuration
 
 Fill in the `flippers` array in [`Flipper_Config.h`](ESP32/Flipper_Config.h) according to type `Flipper`:
 ```cpp
 Flipper flippers[FLIPPER_AMOUNT] = {
-  {DESTINATION, <in1>, <in2>, <enable>, <home>},
-  {STOP_PATTERN, <in1>, <in2>, <enable>, <home>},
+  {DESTINATION, <in1>, <in2>, <homeOrError>},
+  {STOP_PATTERN, <in1>, <in2>, <homeOrError>},
+  {TENS_MINUTE, <in1>, <in2>, <homeOrError>},
+  {ONES_MINUTE, <in1>, <in2>, <homeOrError>},
 };
 ```
 Each entry corresponds to a split-flap display and includes its `FlipperType` and the GPIO pins on the ESP32 responsible for controlling it.
@@ -45,10 +48,9 @@ There are five possible split-flap types:
 
 **REQUIRED**: the `flippers` array must include a `DESTINATION` and `STOP_PATTERN` split-flap!
 
-There are four pins used to control each split-flap display:
+There are three pins used to control each split-flap display:
 - `in1` and `in2` are for rotating the motor
-- `enable` is brought `HIGH` to allow the motor to move
-- `home` is brought `HIGH` when the split-flap is at the "home" position
+- `homeOrError` is brought `HIGH` when the split-flap is at the "home" position
 
 Set the `FLIPPER_AMOUNT` and `LATCH_TIME` macros in [`Flipper_Config.h`](ESP32/Flipper_Config.h):
 ```cpp
@@ -61,6 +63,16 @@ Set the `FLIPPER_AMOUNT` and `LATCH_TIME` macros in [`Flipper_Config.h`](ESP32/F
 To achieve speeds similar to [`flip.gif`](flip.gif), set `LATCH_TIME=120`.
 
 **NOTE**: defaults for the `flipper` array, `FLIPPER_AMOUNT`, and `LATCH_TIME` are currently in place.
+
+There is a fourth pin used by all split-flap displays to determine if a split-flap dispay is at home or errored.
+Denoted as the `HOME_OR_ERROR_PIN` macro in [`Flipper_Config.h`](ESP32/Flipper_Config.h), set it accordingly:
+```cpp
+// the GPIO pin connected to both hall sensors. When set to HIGH it causes 
+// homeOrError to sense when the flipper reaches home, when set to LOW it causes
+// homeOrError to sense if a flip actually occured (i.e. there was some 
+// mechanical failire).
+#define HOME_OR_ERROR_PIN -1
+```
 
 Fill in your WIFI information and server IP address in [`Network_Config.h`](ESP32/Network_Config.h):
 ```cpp
@@ -114,6 +126,8 @@ Clone this repository on a server of your choice (RPi, AWS, locally), install th
 **WARNING**: parts of the setup instructions no longer apply. You should still be able to read the code to fill in the appropriate details. 
 
 - Version [v1.0.0](https://github.com/SahibManjal/SplitFlap/releases/tag/v1.0.0) or commit hash [c2916b6](https://github.com/SahibManjal/SplitFlap/tree/c2916b6ef02799e14cf0fc13f984a5d2cce181c2) for no server (ESP32 only, no backend/Pi required)
+- Version [v2.0.0](https://github.com/SahibManjal/SplitFlap/releases/tag/v2.0.0) or commit hash [27cfdfe](https://github.com/SahibManjal/SplitFlap/tree/27cfdfebd703f3c32a10f1f3d5a01552336cee30) for server with only timetable scrapping
+- Version [v2.1.0](https://github.com/SahibManjal/SplitFlap/releases/tag/v1.0.0) or commit hash [c2916b6](https://github.com/SahibManjal/SplitFlap/tree/c2916b6ef02799e14cf0fc13f984a5d2cce181c2) for upgraded hardware
 
 ## Roadmap
 
@@ -126,8 +140,8 @@ Clone this repository on a server of your choice (RPi, AWS, locally), install th
   - [x] time
 - [x] Setup server for selecting timetable
 - [x] Setup ESP32 communication with server
-- [ ] Webscrape for live delays and cancelations
-- [ ] Fix initial index of motor mismatch
+- [ ] Webscrape for live delays and cancellations
+- [x] Fix initial index of motor mismatch
 - [ ] Configure code for control box
 
 ## References

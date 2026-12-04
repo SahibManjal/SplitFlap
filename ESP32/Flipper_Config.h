@@ -10,13 +10,15 @@ enum FlipperType {
   HOUR,
   TENS_MINUTE,
   ONES_MINUTE,
+  DEPARTURE,
+  TRACK_NUMBER,
 };
 
 struct Flipper {
   FlipperType type;
   int in1;
   int in2;
-  int home;
+  int homeOrError;
 };
 
 // Milliseconds between consecutive flips for a single split-flap display.
@@ -24,17 +26,18 @@ struct Flipper {
 #define LATCH_TIME 120
 // the number of entries in the flippers array
 #define FLIPPER_AMOUNT 4
-// the gpio pin connected to both hall sensors. When set to HIGH it senses when
-// the flipper reaches home, when set to LOW it senses if a flip actually 
-// occured (i.e. there was some mechanical failire).
+// the GPIO pin connected to both hall sensors. When set to HIGH it causes 
+// homeOrError to sense when the flipper reaches home, when set to LOW it causes
+// homeOrError to sense if a flip actually occured (i.e. there was some 
+// mechanical failire).
 #define HOME_OR_ERROR_PIN 2
 
 // Pin data
 Flipper flippers[FLIPPER_AMOUNT] = {
     {DESTINATION, 15, 4, 25},
     {STOP_PATTERN, 22, 23, 34},
-    {TENS_MINUTE, 16, 17, 33},
-    {ONES_MINUTE, 5, 18, 32},
+    {TENS_MINUTE, 14, 27, 36},
+    {ONES_MINUTE, 13, 12, 39},
 };
 
 #endif
